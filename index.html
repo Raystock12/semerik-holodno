@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#110d30">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Ритм-паркур с Семёриком под «Чё-то холодно». Шесть локаций за одну песню.">
-<title>Чё-то холодно · Семёрик</title>
+<meta name="description" content="семь минут до — Чё-то холодно. Ритм-паркур от третьего лица. Шесть локаций за одну песню.">
+<title>семь минут до — Чё-то холодно</title>
 <link rel="icon" href="./icon.png">
 <link rel="preload" href="./title.png" as="image">
-<link rel="stylesheet" href="./ui.css?v=3">
+<link rel="stylesheet" href="./ui.css?v=4">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:#100c2b;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;font-family:Arial,sans-serif}
@@ -34,7 +34,7 @@ if (/(?:[#?&])tgWebApp(?:Version|Platform|Data)=/.test(location.hash+location.se
 </script>
 </head>
 <body>
-<canvas id="game" aria-label="Трасса Семёрика"></canvas>
+<canvas id="game" aria-label="семь минут до — Чё-то холодно. Игровая трасса"></canvas>
 <div id="hud"></div>
 <div id="loading" role="status">
  <img src="./title.png" alt="Чё-то холодно"><progress max="100" value="2"></progress>
@@ -49,6 +49,6 @@ function showProblem(error){
  panel.querySelector('button').hidden=false;
 }
 if(location.protocol==='file:')showProblem('Открой игру по ссылке GitHub Pages или через локальный веб-сервер.');
-else import('./game.js?v=3').then(app=>app.start(showProblem)).catch(showProblem);
+else import('./game.js?v=4').then(app=>app.start(showProblem)).catch(showProblem);
 </script>
 </body></html>

@@ -1,6 +1,6 @@
 import {Runner,checks,D,DURATION} from './state.js';
 import {createRenderer} from './render.js';
-import {createUI} from './ui.js?v=3';
+import {createUI,trackURL} from './ui.js?v=4';
 
 const $=s=>document.querySelector(s);
 const storage={
@@ -83,14 +83,17 @@ export async function start(problem){
  insets();window.addEventListener('resize',insets);
  const [draw]=await Promise.all([createRenderer(canvas,loadBin),song.load()]);
  const ui=createUI(hud,action);
- hud.addEventListener('click',e=>{
-  const link=e.target.closest('a.sr-listen');
-  if(!link)return;
+ function openTrack(event){
   if(screen==='play'||screen==='count')pause();
-  // Keep the game open. Outside Telegram the ordinary link opens a new tab.
+  // Keep the user gesture synchronous for Telegram and mobile browsers.
   if(tg?.openLink){
-   try{tg.openLink(link.href);e.preventDefault()}catch{}
+   try{tg.openLink(trackURL);event?.preventDefault();return}catch{}
   }
+  // The listen link already has target="_blank". Mute is a button.
+  if(!event)window.open(trackURL,'_blank','noopener,noreferrer');
+ }
+ hud.addEventListener('click',e=>{
+  if(e.target.closest('a.sr-listen'))openTrack(e);
  });
  function change(next){
   screen=next;ptr=null;painted=0;
@@ -139,7 +142,12 @@ export async function start(problem){
    case 'retry':if(screen==='fail'){r.rewind();countdown()}break;
    case 'pause':pause();break;
    case 'menu':song.stop();r=new Runner(mode);change('menu');break;
-   case 'sound':song.sound=!song.sound;song.volume();storage.set('sound',Number(song.sound));break;
+   case 'sound':
+    song.sound=!song.sound;
+    song.volume();
+    storage.set('sound',Number(song.sound));
+    if(!song.sound)openTrack();
+    break;
    case 'full':
     try{
      if(tg?.isVersionAtLeast('8.0'))full()?tg.exitFullscreen():tg.requestFullscreen();
