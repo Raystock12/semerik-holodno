@@ -54,17 +54,8 @@
   width:clamp(38px,3.5cqw,6.1cqh); aspect-ratio:1; border-radius:24%;
   font-size:clamp(16px,1.55cqw,2.8cqh); background:rgba(18,14,55,.87); color:#dfe2ff; border:1px solid #7168a8b5;
 }
-.sr-nav [data-action="sound"] {
-  width:clamp(112px,9.25cqw,172px); aspect-ratio:auto; border-radius:.52em; gap:.4em;
-  line-height:1.04; text-transform:none; text-align:left; color:#f5f4ff; white-space:nowrap; flex:none;
-}
-.sr-speaker {display:flex; color:var(--ice)}
-.sr-mute,.sr-unmute {font-size:clamp(12px,1.05cqw,17px)}
-.sr-mute small {display:block; font-size:.91em; font-weight:700; color:#dabfff; margin-top:.15em}
-.sr-nav [aria-pressed="false"] .sr-speaker svg:first-child,
-.sr-nav [aria-pressed="true"] .sr-speaker svg:last-child,
-.sr-nav [aria-pressed="false"] .sr-mute,
-.sr-nav [aria-pressed="true"] .sr-unmute {display:none}
+.sr-nav [data-action="sound"][aria-pressed="false"] svg:first-child,
+.sr-nav [data-action="sound"][aria-pressed="true"] svg:last-child {display:none}
 .sr-nav [data-action="full"][aria-pressed="true"] svg:first-child,
 .sr-nav [data-action="full"][aria-pressed="false"] svg:last-child {display:none}
 .sr-nav [data-action="full"][aria-pressed="false"] svg:first-child,
@@ -367,8 +358,6 @@
 @container (max-width:760px) {
   .sr-brand span {display:none}
   .sr-ui[data-screen="menu"] .sr-brand {font-size:clamp(12px,3.3cqw,18px)}
-  .sr-nav [data-action="sound"] {width:102px; gap:.35em}
-  .sr-speaker svg {width:17px; height:17px}
 }
 @container (max-width:640px) {
   .sr-ui[data-screen="menu"] .sr-brand {font-size:clamp(12px,3.3cqw,16px)}
@@ -379,7 +368,6 @@
   .sr-ui[data-screen="menu"] .sr-brand b {white-space:normal; width:5.4em; line-height:1.02; text-wrap:balance}
   .sr-ui[data-screen="menu"] .sr-brand svg {margin-right:.32em}
   .sr-nav .sr-listen {font-size:clamp(12px,3.2cqw,13px); padding:0 .6em}
-  .sr-nav [data-action="sound"] {width:94px; gap:.25em}
 }
 @container (max-width:475px) {
   .sr-nav .sr-listen svg:first-child {display:none}
@@ -390,8 +378,6 @@
 }
 @container (max-width:374px) {
   .sr-ui[data-screen="results"] .sr-brand {font-size:14px}
-  .sr-nav [data-action="sound"] {width:85px}
-  .sr-mute,.sr-unmute {font-size:11px}
   .sr-nav .sr-listen {font-size:11px; margin-right:2px}
 }
 @container (max-width:340px) {

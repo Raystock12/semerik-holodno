@@ -35,7 +35,7 @@ const controls = `
   <div class="sr-keys sr-desktop">
     <span><kbd>A</kbd><kbd>D</kbd>Дорожка</span><span><kbd>Пробел</kbd>Прыжок</span>
     <span><kbd>S</kbd>Подкат</span><span><kbd>Esc</kbd>Пауза</span>
-    <span class="sr-spare"><kbd>M</kbd><span data-ui="soundKey"></span></span><span class="sr-spare sr-full"><kbd>F</kbd>Весь экран</span>
+    <span class="sr-spare"><kbd>M</kbd>Звук</span><span class="sr-spare sr-full"><kbd>F</kbd>Весь экран</span>
   </div>
   <div class="sr-keys sr-mobile">
     <span>${svg('lr')}Дорожка</span><span>${svg('tap')}Прыжок</span><span>${svg('down')}Подкат</span>
@@ -49,11 +49,7 @@ const panel = `
       <div class="sr-brand">${svg('cat')}<b>семь минут до</b><span>Ритм-паркур</span></div>
       <nav class="sr-nav">
         ${listen}
-        <button data-action="sound">
-          <span class="sr-speaker">${svg('sound')}${svg('muted')}</span>
-          <span class="sr-mute">Без звука<small>+ пресейв ↗</small></span>
-          <span class="sr-unmute">Включить<br>звук</span>
-        </button>
+        <button data-action="sound">${svg('sound')}${svg('muted')}</button>
         <button data-action="full" class="sr-full">${svg('expand')}${svg('shrink')}</button>
       </nav>
     </header>
@@ -153,8 +149,8 @@ export function createUI(root, action) {
       root.classList.toggle('sr-touch',!!x.touch);
       root.classList.toggle('sr-nofull',!x.fullscreenAvailable);
       root.classList.toggle('sr-hard',hard);
-      toggle(sound,x.sound,x.sound?'Выключить звук и открыть пресейв':'Включить звук');
-      text(el.soundKey,x.sound?'Без звука + пресейв ↗':'Включить звук');
+      toggle(sound,x.sound,x.sound?'Выключить звук':'Включить звук');
+      sound.setAttribute('aria-description',x.sound?'Откроется страница пресейва трека.':'');
       toggle(full,x.full,x.full?'Выйти из полноэкранного режима':'На весь экран');
       text(el.mode,hard?'Сложный':'Обычный');
       text(el.rule,hard?'При промахе вернёшься к контрольной точке.':'При промахе теряешь комбо. Музыка играет дальше.');

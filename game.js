@@ -1,6 +1,6 @@
 import {Runner,checks,D,DURATION} from './state.js';
 import {createRenderer} from './render.js';
-import {createUI,trackURL} from './ui.js?v=4';
+import {createUI,trackURL} from './ui.js?v=5';
 
 const $=s=>document.querySelector(s);
 const storage={
