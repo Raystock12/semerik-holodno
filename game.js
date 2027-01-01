@@ -1,6 +1,6 @@
 import {Runner,checks,D,DURATION} from './state.js';
 import {createRenderer} from './render.js';
-import {createUI} from './ui.js?v=2';
+import {createUI} from './ui.js?v=3';
 
 const $=s=>document.querySelector(s);
 const storage={
@@ -86,7 +86,7 @@ export async function start(problem){
  hud.addEventListener('click',e=>{
   const link=e.target.closest('a.sr-listen');
   if(!link)return;
-  if(screen==='play')pause();
+  if(screen==='play'||screen==='count')pause();
   // Keep the game open. Outside Telegram the ordinary link opens a new tab.
   if(tg?.openLink){
    try{tg.openLink(link.href);e.preventDefault()}catch{}
@@ -191,7 +191,7 @@ export async function start(problem){
    if(!painted||(!freeze&&(screen==='play'||screen==='count'||ms-painted>=31))){
     draw(r,screen,pausedTime);painted=ms;
    }
-   ui(screen,r.status(),{best:best[mode],count,sound:song.sound,touch,full:full(),impactAge:(r.b-r.impact)*D,
+   ui(screen,r.status(),{best:best[mode],count,sound:song.sound,touch,full:full(),
     fullscreenAvailable:Boolean(tg?.isVersionAtLeast('8.0')||document.fullscreenEnabled),checkpoint:checks[r.checkpoint]*D});
    requestAnimationFrame(frame);
   }catch(e){fail(e)}

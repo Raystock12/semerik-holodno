@@ -47,6 +47,7 @@ const panel = `
     <header class="sr-top">
       <div class="sr-brand">${svg('cat')}СЕМЁРИК<span>Ритм-паркур</span></div>
       <nav class="sr-nav">
+        ${listen}
         <button data-action="sound">${svg('sound')}${svg('muted')}</button>
         <button data-action="full" class="sr-full">${svg('expand')}${svg('shrink')}</button>
       </nav>
@@ -76,11 +77,11 @@ const panel = `
       </div>
       <div class="sr-collect">${svg('gem')}<b data-ui="gems"></b><button aria-label="Пауза" title="Пауза" data-action="pause">${svg('pause')}</button></div>
     </div>
+    <div class="sr-offer">${listen}</div>
     <div class="sr-count"><strong data-ui="number"></strong>
       <div>Лови кристаллы и обходи шипы. <b>Действуй по сигналу «БИТ»</b></div>
     </div>
     <div class="sr-play">
-      <div class="sr-offer" data-ui="offer" hidden>${listen}</div>
       <div class="sr-feedback" data-ui="feedback"></div>
       <div class="sr-hint" data-ui="cue">
         <div><kbd data-ui="key"></kbd>${svg('arrow')}<b data-ui="move"></b><strong data-ui="ready"></strong></div>
@@ -185,8 +186,6 @@ export function createUI(root, action) {
       text(el.number,x.count||'Старт');
       return;
     }
-    const showOffer=!hard && x.impactAge>=0 && x.impactAge<3.2;
-    if(el.offer.hidden===showOffer)el.offer.hidden=!showOffer;
     const feedback=s.feedback && s.age<.78 ? s.feedback:'';
     if(feedback) {
       text(el.feedback,feedback);
