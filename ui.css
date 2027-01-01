@@ -32,16 +32,16 @@
   .sr-ui button:not(:active):hover {transform:translateY(-2px)}
 }
 .sr-wash {position:absolute; inset:0; background:linear-gradient(180deg,#0b072be8,transparent 23%,transparent 80%,#0b072b87)}
-.sr-ui:is([data-screen="menu"],[data-screen="results"]) .sr-wash {
+.sr-ui:is([data-screen="presave"],[data-screen="menu"],[data-screen="results"]) .sr-wash {
   background:linear-gradient(90deg,#0b082bf7 0%,#0b082bf2 24%,#0b082b9c 45%,transparent 74%);
 }
 .sr-ui:is([data-screen="pause"],[data-screen="fail"]) .sr-wash {background:#0b082bbd}
 .sr-menu,.sr-top,.sr-brand,.sr-end,.sr-dialog,.sr-stats,.sr-play,.sr-count,.sr-frame footer {display:none}
-.sr-ui:is([data-screen="menu"],[data-screen="results"],[data-screen="pause"],[data-screen="fail"]) .sr-top,
-.sr-ui:is([data-screen="menu"],[data-screen="results"]) .sr-brand,
+.sr-ui:is([data-screen="presave"],[data-screen="menu"],[data-screen="results"],[data-screen="pause"],[data-screen="fail"]) .sr-top,
+.sr-ui:is([data-screen="presave"],[data-screen="menu"],[data-screen="results"]) .sr-brand,
 .sr-ui:is([data-screen="play"],[data-screen="count"]) .sr-stats,
 .sr-ui:is([data-screen="pause"],[data-screen="fail"]) .sr-dialog,
-.sr-ui[data-screen="menu"] .sr-menu, .sr-ui[data-screen="results"] .sr-end {display:flex}
+.sr-ui:is([data-screen="presave"],[data-screen="menu"]) .sr-menu, .sr-ui[data-screen="results"] .sr-end {display:flex}
 .sr-ui:is([data-screen="menu"],[data-screen="pause"],[data-screen="fail"],[data-screen="count"]) footer,
 .sr-ui[data-screen="play"] .sr-play,.sr-ui[data-screen="count"] .sr-count {display:block}
 .sr-top {position:absolute; top:3.35%; left:var(--margin); right:2.55%; align-items:center; justify-content:space-between}
@@ -266,7 +266,7 @@
 }
 /* Telegram and portrait phones */
 @media (orientation:portrait) {
-  .sr-ui:is([data-screen="menu"],[data-screen="results"]) .sr-wash {
+  .sr-ui:is([data-screen="presave"],[data-screen="menu"],[data-screen="results"]) .sr-wash {
     background:linear-gradient(180deg,#0a062ac9,transparent 36%,transparent 53%,#0b082bda 76%,#0b082b);
   }
   .sr-ui[data-screen="results"] .sr-wash {background:#0b082bd1}
@@ -333,6 +333,44 @@
   .sr-end dl {margin:1em 0 1.4em}
   .sr-end dt,.sr-end dd {padding:.48em 0}
   .sr-feedback {top:22.5%}
+}
+/* First visit uses the menu's title and scene with a single action. */
+.sr-ui[data-screen="presave"] :is(.sr-nav,.sr-options),.sr-presave {display:none}
+.sr-ui[data-screen="presave"] .sr-menu {bottom:8%; align-items:center; justify-content:center; gap:4cqh}
+.sr-ui[data-screen="presave"] .sr-mark {width:min(100%,78cqh); margin:0}
+.sr-presave {
+  width:96%; text-align:center; text-transform:none; flex-direction:column; align-items:center;
+  gap:clamp(12px,2.7cqh,32px); text-shadow:0 2px 6px var(--ink);
+}
+.sr-ui[data-screen="presave"] .sr-presave {display:flex}
+.sr-presave h2 {margin:0; font-size:clamp(15px,min(2.07cqw,3.8cqh),42px); line-height:1.24; text-wrap:balance}
+.sr-presave h2 span {color:var(--ice)}
+.sr-presave p {margin:0; color:#d5ceff; font-size:clamp(12px,min(1.37cqw,2.35cqh),22px); font-weight:600}
+.sr-presave .sr-presave-link {
+  display:flex; position:relative; align-items:center; justify-content:center; width:86%;
+  text-decoration:none; text-transform:uppercase; text-shadow:none; font-weight:900;
+  pointer-events:auto; touch-action:manipulation; transition:transform .12s,filter .12s;
+}
+.sr-presave-link svg:last-child {width:.72em; position:absolute; right:6%}
+.sr-presave-link:hover {filter:brightness(1.12)}
+.sr-presave-link:active {transform:translateY(3px) scale(.99)}
+.sr-presave-link:focus-visible {outline:3px solid white; outline-offset:6px}
+@media (orientation:portrait) {
+  .sr-ui[data-screen="presave"] .sr-top {justify-content:center; top:3%}
+  .sr-ui[data-screen="presave"] .sr-menu {top:8%; bottom:5%; justify-content:space-between}
+  .sr-ui[data-screen="presave"] .sr-mark {width:min(89cqw,41cqh)}
+  .sr-ui[data-screen="presave"] .sr-wash {background:linear-gradient(180deg,#0b082bd6,transparent 33%,transparent 51%,#0b082bd6 75%,#0b082b)}
+  .sr-presave {width:min(100%,62cqh); gap:clamp(12px,2.5cqh,32px)}
+  .sr-presave h2 {font-size:clamp(15px,min(5.2cqw,2.95cqh),36px)}
+  .sr-presave p {font-size:clamp(12px,min(3.55cqw,2cqh),22px)}
+  .sr-presave .sr-presave-link {width:96%; font-size:clamp(17px,5.6cqw,3.25cqh)}
+}
+@media (orientation:landscape) and (max-height:490px) {
+  .sr-ui[data-screen="presave"] .sr-menu {top:10%; bottom:4%; gap:2.5cqh}
+  .sr-ui[data-screen="presave"] .sr-mark {width:min(100%,68cqh)}
+  .sr-presave {gap:3.2cqh}
+  .sr-presave h2 {font-size:clamp(12px,min(2.14cqw,3.9cqh),18px)}
+  .sr-presave p {font-size:clamp(10px,2.9cqh,13px)}
 }
 /* Song link. Keep it outside the player's path and the gesture prompts. */
 .sr-listen {

@@ -1,5 +1,6 @@
 // The interface lives in CSS pixels. Render-scale changes never affect labels or touch targets.
 const shapes = {
+  bookmark:'<path d="M5 21V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v17l-7-4-7 4Z"/><path d="M9 9h6m-3-3v6"/>',
   headphones:'<path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>',
   external:'<path d="M5 19 19 5M6 5h13v13"/>',
   cat: '<path fill="currentColor" stroke="none" d="M2 1l6 4h8l6-4-.7 9 2 4-2 5-5 3H8l-5-3-2-5 1.7-4z"/><path stroke="#181038" stroke-width="1.45" d="M6 12l3 3m0-3-3 3m9-3 3 3m0-3-3 3m-3-11v5m-2-2.5h4"/>',
@@ -58,6 +59,13 @@ const panel = `
         <img src="./title.png" width="575" height="274" alt="Чё-то холодно" draggable="false">
         <i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
+      <section class="sr-presave" aria-labelledby="presave-prompt">
+        <h2 id="presave-prompt">Чтобы начать играть, сделайте <span>пресейв трека</span> на&nbsp;одной из&nbsp;площадок</h2>
+        <a class="sr-primary sr-presave-link" href="${trackURL}" target="_blank" rel="noopener noreferrer">
+          ${svg('bookmark')}<b>Пресейв</b>${svg('external')}
+        </a>
+        <p>После перехода вернитесь в игру</p>
+      </section>
       <div class="sr-options">
         <div class="sr-row">
           ${primary('start','Играть')}
@@ -159,7 +167,7 @@ export function createUI(root, action) {
       text(el.record,points(x.best));
       lastCue=null;
     }
-    if(screen==='menu') return;
+    if(screen==='menu'||screen==='presave') return;
     if(screen==='results') {
       text(el.final,points(s.score));
       text(el.passed,s.hits+' / '+s.actions);

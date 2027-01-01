@@ -1,6 +1,6 @@
 import {Runner,checks,D,DURATION} from './state.js';
 import {createRenderer} from './render.js';
-import {createUI,trackURL} from './ui.js?v=5';
+import {createUI,trackURL} from './ui.js?v=6';
 
 const $=s=>document.querySelector(s);
 const storage={
@@ -51,7 +51,8 @@ class Song {
 }
 
 export async function start(problem){
- let screen='menu',mode=storage.get('mode','normal')==='hard'?'hard':'normal';
+ let screen=storage.get('presaveOpened','0')==='1'?'menu':'presave';
+ let mode=storage.get('mode','normal')==='hard'?'hard':'normal';
  let r=new Runner(mode), count=3, touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
  let tg=null,ptr=null,stopped=false,pausedTime=0,painted=0;
  const canvas=$('#game'),hud=$('#hud');
@@ -89,10 +90,19 @@ export async function start(problem){
   if(tg?.openLink){
    try{tg.openLink(trackURL);event?.preventDefault();return}catch{}
   }
-  // The listen link already has target="_blank". Mute is a button.
+  // Both track links already have target="_blank". Mute is a button.
   if(!event)window.open(trackURL,'_blank','noopener,noreferrer');
  }
  hud.addEventListener('click',e=>{
+  if(e.target.closest('a.sr-presave-link')){
+   if(screen!=='presave'){e.preventDefault();return}
+   // Remember the visit before Telegram can suspend the Mini App.
+   storage.set('presaveOpened',1);
+   change('menu');
+   openTrack(e);
+   return;
+  }
+  if(screen==='presave')return;
   if(e.target.closest('a.sr-listen'))openTrack(e);
  });
  function change(next){
@@ -132,7 +142,7 @@ export async function start(problem){
   else if(screen!=='menu')action('menu');
  }
  function action(cmd){
-  if(stopped)return;
+  if(stopped||screen==='presave')return;
   switch(cmd){
    case 'mode':
     if(screen==='menu'){mode=mode==='normal'?'hard':'normal';storage.set('mode',mode);r=new Runner(mode)}
@@ -159,7 +169,7 @@ export async function start(problem){
  }
  const keys={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump',KeyS:'slide',ArrowDown:'slide',KeyR:'restart',KeyM:'sound',KeyF:'full'};
  window.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(screen==='presave'||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.target.closest?.('a.sr-listen')&&(e.code==='Enter'||e.code==='NumpadEnter'))return;
   if(e.target.closest?.('button')&&(e.code==='Enter'||e.code==='Space')&&screen!=='play')return;
   let cmd=keys[e.code];
@@ -197,7 +207,7 @@ export async function start(problem){
    const freeze=screen==='pause'||screen==='fail';
    if(!freeze)pausedTime=ms*.001;
    if(!painted||(!freeze&&(screen==='play'||screen==='count'||ms-painted>=31))){
-    draw(r,screen,pausedTime);painted=ms;
+    draw(r,screen==='presave'?'menu':screen,pausedTime);painted=ms;
    }
    ui(screen,r.status(),{best:best[mode],count,sound:song.sound,touch,full:full(),
     fullscreenAvailable:Boolean(tg?.isVersionAtLeast('8.0')||document.fullscreenEnabled),checkpoint:checks[r.checkpoint]*D});
