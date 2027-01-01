@@ -1,5 +1,7 @@
 // The interface lives in CSS pixels. Render-scale changes never affect labels or touch targets.
 const shapes = {
+  headphones:'<path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>',
+  external:'<path d="M5 19 19 5M6 5h13v13"/>',
   cat: '<path fill="currentColor" stroke="none" d="M2 1l6 4h8l6-4-.7 9 2 4-2 5-5 3H8l-5-3-2-5 1.7-4z"/><path stroke="#181038" stroke-width="1.45" d="M6 12l3 3m0-3-3 3m9-3 3 3m0-3-3 3m-3-11v5m-2-2.5h4"/>',
   sound: '<path d="M11 3L5.5 8H2v8h3.5l5.5 5z" fill="currentColor" stroke="none"/><path d="M15 8a6 6 0 010 8m3-11a10 10 0 010 14"/>',
   muted: '<path d="M11 3L5.5 8H2v8h3.5l5.5 5z" fill="currentColor" stroke="none"/><path d="M16 9l6 6m-6 0 6-6"/>',
@@ -38,6 +40,7 @@ const controls = `
   <div class="sr-keys sr-mobile">
     <span>${svg('lr')}Дорожка</span><span>${svg('tap')}Прыжок</span><span>${svg('down')}Подкат</span>
   </div>`;
+const listen = `<a class="sr-listen" href="https://band.link/gvhLf" target="_blank" rel="noopener noreferrer">${svg('headphones')}<b>послушай трек</b>${svg('external')}</a>`;
 const panel = `
   <div class="sr-wash"></div>
   <div class="sr-frame">
@@ -77,6 +80,7 @@ const panel = `
       <div>Лови кристаллы и обходи шипы. <b>Действуй по сигналу «БИТ»</b></div>
     </div>
     <div class="sr-play">
+      <div class="sr-offer" data-ui="offer" hidden>${listen}</div>
       <div class="sr-feedback" data-ui="feedback"></div>
       <div class="sr-hint" data-ui="cue">
         <div><kbd data-ui="key"></kbd>${svg('arrow')}<b data-ui="move"></b><strong data-ui="ready"></strong></div>
@@ -91,6 +95,7 @@ const panel = `
       ${primary('resume','Продолжить')}
       ${primary('retry','С точки','again')}
       <div class="sr-row">${secondary('restart','Заново','R')}${secondary('menu','В меню')}</div>
+      ${listen}
     </section>
     <section class="sr-end">
       <h2>Финиш!</h2>
@@ -103,6 +108,7 @@ const panel = `
         <dt>Кристаллы ${svg('gem')}</dt><dd data-ui="crystals"></dd>
       </dl>
       <div class="sr-row">${primary('restart','Ещё раз','again')}${secondary('menu','В меню')}</div>
+      ${listen}
     </section>
     <footer>${controls}</footer>
   </div>`;
@@ -179,6 +185,8 @@ export function createUI(root, action) {
       text(el.number,x.count||'Старт');
       return;
     }
+    const showOffer=!hard && x.impactAge>=0 && x.impactAge<3.2;
+    if(el.offer.hidden===showOffer)el.offer.hidden=!showOffer;
     const feedback=s.feedback && s.age<.78 ? s.feedback:'';
     if(feedback) {
       text(el.feedback,feedback);

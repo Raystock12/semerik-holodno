@@ -9,7 +9,7 @@
 <title>Чё-то холодно · Семёрик</title>
 <link rel="icon" href="./icon.png">
 <link rel="preload" href="./title.png" as="image">
-<link rel="stylesheet" href="./ui.css">
+<link rel="stylesheet" href="./ui.css?v=2">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:#100c2b;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;font-family:Arial,sans-serif}
@@ -49,6 +49,6 @@ function showProblem(error){
  panel.querySelector('button').hidden=false;
 }
 if(location.protocol==='file:')showProblem('Открой игру по ссылке GitHub Pages или через локальный веб-сервер.');
-else import('./game.js').then(app=>app.start(showProblem)).catch(showProblem);
+else import('./game.js?v=2').then(app=>app.start(showProblem)).catch(showProblem);
 </script>
 </body></html>

@@ -1,6 +1,6 @@
 import {Runner,checks,D,DURATION} from './state.js';
 import {createRenderer} from './render.js';
-import {createUI} from './ui.js';
+import {createUI} from './ui.js?v=2';
 
 const $=s=>document.querySelector(s);
 const storage={
@@ -83,7 +83,15 @@ export async function start(problem){
  insets();window.addEventListener('resize',insets);
  const [draw]=await Promise.all([createRenderer(canvas,loadBin),song.load()]);
  const ui=createUI(hud,action);
- hud.addEventListener('click',e=>{if(e.detail>0)e.target.closest('button')?.blur()});
+ hud.addEventListener('click',e=>{
+  const link=e.target.closest('a.sr-listen');
+  if(!link)return;
+  if(screen==='play')pause();
+  // Keep the game open. Outside Telegram the ordinary link opens a new tab.
+  if(tg?.openLink){
+   try{tg.openLink(link.href);e.preventDefault()}catch{}
+  }
+ });
  function change(next){
   screen=next;ptr=null;painted=0;
   try{
@@ -144,6 +152,7 @@ export async function start(problem){
  const keys={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump',KeyS:'slide',ArrowDown:'slide',KeyR:'restart',KeyM:'sound',KeyF:'full'};
  window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.target.closest?.('a.sr-listen')&&(e.code==='Enter'||e.code==='NumpadEnter'))return;
   if(e.target.closest?.('button')&&(e.code==='Enter'||e.code==='Space')&&screen!=='play')return;
   let cmd=keys[e.code];
   if(e.code==='Escape'){e.preventDefault();if(!e.repeat)back();return}
@@ -182,7 +191,7 @@ export async function start(problem){
    if(!painted||(!freeze&&(screen==='play'||screen==='count'||ms-painted>=31))){
     draw(r,screen,pausedTime);painted=ms;
    }
-   ui(screen,r.status(),{best:best[mode],count,sound:song.sound,touch,full:full(),
+   ui(screen,r.status(),{best:best[mode],count,sound:song.sound,touch,full:full(),impactAge:(r.b-r.impact)*D,
     fullscreenAvailable:Boolean(tg?.isVersionAtLeast('8.0')||document.fullscreenEnabled),checkpoint:checks[r.checkpoint]*D});
    requestAnimationFrame(frame);
   }catch(e){fail(e)}
