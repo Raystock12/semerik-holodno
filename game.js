@@ -31,7 +31,7 @@ class Song {
   this.bus=this.ctx.createGain();this.bus.connect(this.ctx.destination);
   this.sound=storage.get('sound','1')==='1';this.volume();
  }
- volume(){this.bus.gain.value=this.sound?.86:0}
+ volume(){this.bus.gain.value=this.sound ? 0.688 : 0}
  async load(){
   const mp3=await download('track.mp3');
   this.data=await this.ctx.decodeAudioData(mp3);

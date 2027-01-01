@@ -49,6 +49,6 @@ function showProblem(error){
  panel.querySelector('button').hidden=false;
 }
 if(location.protocol==='file:')showProblem('Открой игру по ссылке GitHub Pages или через локальный веб-сервер.');
-else import('./game.js?v=6').then(app=>app.start(showProblem)).catch(showProblem);
+else import('./game.js?v=7').then(app=>app.start(showProblem)).catch(showProblem);
 </script>
 </body></html>
